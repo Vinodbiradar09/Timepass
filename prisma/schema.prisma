@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String         @id @default(uuid())
+  email     String         @unique
+  password  String
+  isActive  Boolean        @default(false)
+  profile   Profile?
+  lists     List[]
+  comments  Comment[]
+  tokens    RefreshToken[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([isActive])
+}
+
+model Profile {
+  id        String  @id @default(uuid())
+  firstName String  @map("firstname") @db.VarChar(20)
+  lastName  String  @map("lastname") @db.VarChar(20)
+  bio       String? @db.Text
+  image     String?
+  userID    String  @unique
+  user      User    @relation(fields: [userID], references: [id])
+
+  @@unique([id , userID])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userID    String
+  user      User     @relation(fields: [userID], references: [id])
+  revoked   Boolean? @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model List {
+  id        String   @id @default(uuid())
+  title     String   @db.Text
+  userID    String
+  user      User     @relation(fields: [userID], references: [id])
+  todos     Todo[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Todo {
+  id          String    @id @default(uuid())
+  title       String    @db.VarChar(50)
+  description String?   @db.Text
+  status      Status    @default(PENDING)
+  priority    Priority  @default(MEDIUM)
+  dueDate     DateTime? @map("due-date")
+  completedAt DateTime? @map("completed-at")
+  listID      String?
+  List        List?     @relation(fields: [listID], references: [id])
+  tags        TodoTag[]
+  comments    Comment[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, priority])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  User      User?    @relation(fields: [userID], references: [id])
+  userID    String?
+  todoID    String
+  todo      Todo     @relation(fields: [todoID], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Tag {
+  id    String    @id @default(uuid())
+  name  String    @unique
+  todos TodoTag[]
+}
+
+model TodoTag {
+  todoID String
+  tagID  String
+  todo   Todo   @relation(fields: [todoID], references: [id])
+  tag    Tag    @relation(fields: [tagID], references: [id])
+
+  @@id([todoID, tagID])
+}
+
+enum Status {
+  PENDING
+  IN_PROGRESS
+  DONE
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
