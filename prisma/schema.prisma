@@ -80,6 +80,8 @@ model Comment {
   todoID    String
   todo      Todo     @relation(fields: [todoID], references: [id])
   createdAt DateTime @default(now())
+
+  @@unique([id , userID])
 }
 
 model Tag {
