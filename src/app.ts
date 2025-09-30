@@ -32,6 +32,7 @@ import profileRoutes from "./routes/profile.routes.js";
 import listRoutes from "./routes/list.routes.js";
 import todoRoutes from "./routes/todo.routes.js";
 import commentRoutes from "./routes/comment.routes.js";
+import tagRoutes from "./routes/tag.routes.js";
 app.use("/api/v1/users" , userRoutes);
 
 app.use("/api/v1/profiles" , profileRoutes);
@@ -41,5 +42,7 @@ app.use("/api/v1/lists" , listRoutes);
 app.use("/api/v1/todos" , todoRoutes);
 
 app.use("/api/v1/comments" , commentRoutes);
+
+app.use("/api/v1/tags" , tagRoutes);
 
 export {app};
