@@ -30,11 +30,13 @@ app.get("/health-check" , (_ , res : Response)=>{
 import userRoutes from "./routes/user.routes.js";
 import profileRoutes from "./routes/profile.routes.js";
 import listRoutes from "./routes/list.routes.js";
-
+import todoRoutes from "./routes/todo.routes.js";
 app.use("/api/v1/users" , userRoutes);
 
 app.use("/api/v1/profiles" , profileRoutes);
 
 app.use("/api/v1/lists" , listRoutes);
+
+app.use("/api/v1/todos" , todoRoutes);
 
 export {app};
