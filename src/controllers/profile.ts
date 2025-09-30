@@ -72,9 +72,13 @@ const createProfile = async(req : Request , res : Response , next : NextFunction
             return res.status(400).json({
                 message : "failed to create the user profile",
                 success : false,
-                userProfile,
             })
         }
+        return res.status(200).json({
+            message : "profile created successfully",
+            success : true,
+            userProfile,
+        })
     } catch (error : any) {
         console.log("server error while creating the profile" , error.message);
         return res.status(500).json({

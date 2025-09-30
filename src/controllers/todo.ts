@@ -107,7 +107,7 @@ const createTodo = async (req: Request, res: Response, next: NextFunction) => {
 
     return res.status(200).json({
       message: "successfully created todo",
-      success: false,
+      success: true,
       todo,
     });
   } catch (error) {
@@ -179,6 +179,13 @@ const updateTodo = async (req: Request, res: Response, next: NextFunction) => {
         ...details,
       }
     });
+
+    if(!todo){
+      return res.status(400).json({
+        message : "failed to create the todo",
+        success : false,
+      })
+    }
 
     return res.status(200).json({
       message: "Todo updated successfully",
